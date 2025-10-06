@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Animal Info Lookup</title>
+</head>
+<body>
+
+<ol>
+    <li>Stella</li>
+    <li>Cody</li>
+    <li>Mango</li>
+    <li>Lucy</li>
+    <li>Buhmie</li>
+</ol>
+
+<p class="infoDisplay"></p>
+
+<label for="animalIndex">Animal</label>
+<input type="text" class="animalInput" maxlength="4" size="4">
+<button>Info</button>
+
+<script src="animals.js"></script>
+<script>
+const userInput = document.querySelector(".animalInput")
+const displayArea = document.querySelector(".infoDisplay")
+const showButton = document.querySelector("button")
+showButton.addEventListener("click", function() {
+    let userNumber = parseInt(userInput.value)
+    const maxNumber = petsData.length
+    if(isNaN(userNumber) || userNumber < 1 || userNumber > maxNumber) {
+        displayArea.textContent = "Enter a number between 1 and " + maxNumber
+        return
+    }
+
+   
+
+    const selectedAnimal = petsData[userNumber - 1]
+    displayArea.textContent = `${selectedAnimal.petName} the animal is ${selectedAnimal.age} years old. This animal weighs ${selectedAnimal.weightInKilos} kilos and is a ${selectedAnimal.breed} breed.`
+})
+</script>
+
+</body>
+</html>
+
+
